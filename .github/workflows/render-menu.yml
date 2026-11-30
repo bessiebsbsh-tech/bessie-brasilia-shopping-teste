@@ -1,0 +1,34 @@
+name: Gerar páginas do menu
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/render-menu.yml"
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar PDF original
+        run: curl -fL "https://bessie-menu-privado.bessie-bsbsh.workers.dev/MenuBessie.pdf" -o MenuBessie.pdf
+      - name: Renderizar páginas
+        run: |
+          python -m pip install --quiet pymupdf
+          mkdir -p assets/menu
+          python - <<'PY'
+          import fitz
+          doc = fitz.open("MenuBessie.pdf")
+          for i, page in enumerate(doc, 1):
+              pix = page.get_pixmap(matrix=fitz.Matrix(1.35, 1.35), alpha=False)
+              pix.save(f"assets/menu/pagina-{i}.jpg", jpg_quality=90)
+          print(f"{len(doc)} páginas renderizadas")
+          PY
+      - name: Salvar imagens no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/menu
+          git commit -m "Adiciona páginas originais do menu em imagem" || echo "Sem alterações"
+          git push
