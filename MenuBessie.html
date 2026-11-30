@@ -20,7 +20,7 @@ nav{display:flex;gap:7px;overflow-x:auto;padding:9px 16px 12px;max-width:1132px;
 nav a{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;background:#fff}
 nav a:hover,nav a:focus{background:var(--coral);border-color:var(--coral);color:white}
 main{width:min(900px,100%);margin:0 auto;padding:18px 0 42px}
-.page{margin:0 auto 0;scroll-margin-top:112px;line-height:0}
+.page{position:relative;margin:0 auto 0;scroll-margin-top:112px;line-height:0}.jump{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:112px;pointer-events:none}
 .page img{display:block;width:100%;height:auto;background:var(--cream)}
 @media(max-width:600px){.brand{height:38px;font-size:13px}nav{padding:7px 10px 10px;gap:6px}nav a{font-size:12px;padding:7px 10px}main{padding-top:10px}}
 </style>
@@ -29,30 +29,30 @@ main{width:min(900px,100%);margin:0 auto;padding:18px 0 42px}
 <header>
   <div class="brand"><a href="/">Bessie Beauty Club · Brasília Shopping</a><a class="back" href="/">← Voltar ao site</a></div>
   <nav aria-label="Navegação do menu">
-    <a href="#pagina-2">Sobrancelhas</a>
-    <a href="#pagina-2">Depilação</a>
-    <a href="#pagina-3">Unhas</a>
-    <a href="#pagina-3">Unhas em gel</a>
-    <a href="#pagina-4">Cabelo</a>
-    <a href="#pagina-5">Lavagem</a>
-    <a href="#pagina-5">Hidratação</a>
-    <a href="#pagina-6">Cronograma</a>
-    <a href="#pagina-7">Maquiagem</a>
-    <a href="#pagina-7">Penteado</a>
-    <a href="#pagina-8">Clubes</a>
-    <a href="#pagina-9">Produtos</a>
+    <a href="#sobrancelhas">Sobrancelhas</a>
+    <a href="#depilacao">Depilação</a>
+    <a href="#unhas">Unhas</a>
+    <a href="#unhas-gel">Unhas em gel</a>
+    <a href="#cabelo">Cabelo</a>
+    <a href="#lavagem">Lavagem</a>
+    <a href="#hidratacao">Hidratação</a>
+    <a href="#cronograma">Cronograma</a>
+    <a href="#maquiagem">Maquiagem</a>
+    <a href="#penteado">Penteado</a>
+    <a href="#clubes">Clubes</a>
+    <a href="#produtos">Produtos</a>
   </nav>
 </header>
 <main id="menu" aria-label="Menu original da Bessie">
   <section class="page" id="pagina-1"><img src="/assets/menu/pagina-1.jpg" alt="Página 1 do menu original da Bessie" loading="eager"></section>
-  <section class="page" id="pagina-2"><img src="/assets/menu/pagina-2.jpg" alt="Página 2 do menu original da Bessie" loading="eager"></section>
-  <section class="page" id="pagina-3"><img src="/assets/menu/pagina-3.jpg" alt="Página 3 do menu original da Bessie" loading="lazy"></section>
-  <section class="page" id="pagina-4"><img src="/assets/menu/pagina-4.jpg" alt="Página 4 do menu original da Bessie" loading="lazy"></section>
-  <section class="page" id="pagina-5"><img src="/assets/menu/pagina-5.jpg" alt="Página 5 do menu original da Bessie" loading="lazy"></section>
-  <section class="page" id="pagina-6"><img src="/assets/menu/pagina-6.jpg" alt="Página 6 do menu original da Bessie" loading="lazy"></section>
-  <section class="page" id="pagina-7"><img src="/assets/menu/pagina-7.jpg" alt="Página 7 do menu original da Bessie" loading="lazy"></section>
-  <section class="page" id="pagina-8"><img src="/assets/menu/pagina-8.jpg" alt="Página 8 do menu original da Bessie" loading="lazy"></section>
-  <section class="page" id="pagina-9"><img src="/assets/menu/pagina-9.jpg" alt="Página 9 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-2"><span class="jump" id="sobrancelhas" style="top:10%" aria-hidden="true"></span><span class="jump" id="depilacao" style="top:49.7%" aria-hidden="true"></span><img src="/assets/menu/pagina-2.jpg" alt="Página 2 do menu original da Bessie" loading="eager"></section>
+  <section class="page" id="pagina-3"><span class="jump" id="unhas" style="top:10.5%" aria-hidden="true"></span><span class="jump" id="unhas-gel" style="top:52.3%" aria-hidden="true"></span><img src="/assets/menu/pagina-3.jpg" alt="Página 3 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-4"><span class="jump" id="cabelo" style="top:11.8%" aria-hidden="true"></span><img src="/assets/menu/pagina-4.jpg" alt="Página 4 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-5"><span class="jump" id="lavagem" style="top:13.7%" aria-hidden="true"></span><span class="jump" id="hidratacao" style="top:47.7%" aria-hidden="true"></span><img src="/assets/menu/pagina-5.jpg" alt="Página 5 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-6"><span class="jump" id="cronograma" style="top:10%" aria-hidden="true"></span><img src="/assets/menu/pagina-6.jpg" alt="Página 6 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-7"><span class="jump" id="maquiagem" style="top:9.5%" aria-hidden="true"></span><span class="jump" id="penteado" style="top:73.7%" aria-hidden="true"></span><img src="/assets/menu/pagina-7.jpg" alt="Página 7 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-8"><span class="jump" id="clubes" style="top:24%" aria-hidden="true"></span><img src="/assets/menu/pagina-8.jpg" alt="Página 8 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-9"><span class="jump" id="produtos" style="top:8.7%" aria-hidden="true"></span><img src="/assets/menu/pagina-9.jpg" alt="Página 9 do menu original da Bessie" loading="lazy"></section>
 </main>
 </body>
 </html>
