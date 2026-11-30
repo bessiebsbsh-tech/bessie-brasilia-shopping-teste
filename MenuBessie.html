@@ -20,11 +20,9 @@ nav{display:flex;gap:7px;overflow-x:auto;padding:9px 16px 12px;max-width:1132px;
 nav a{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;background:#fff}
 nav a:hover,nav a:focus{background:var(--coral);border-color:var(--coral);color:white}
 main{width:min(900px,100%);margin:0 auto;padding:18px 0 42px}
-.page{margin:0 auto 18px;scroll-margin-top:112px;line-height:0}
-.page canvas{display:block;width:100%;height:auto;background:var(--cream);box-shadow:0 2px 14px rgba(80,40,25,.10)}
-.loading,.error{padding:28px 18px;text-align:center;color:#765c54;line-height:1.5}
-.error{color:#9c2f37}
-@media(max-width:600px){.brand{height:38px;font-size:13px}nav{padding:7px 10px 10px;gap:6px}nav a{font-size:12px;padding:7px 10px}main{padding-top:10px}.page{margin-bottom:10px}}
+.page{margin:0 auto 0;scroll-margin-top:112px;line-height:0}
+.page img{display:block;width:100%;height:auto;background:var(--cream)}
+@media(max-width:600px){.brand{height:38px;font-size:13px}nav{padding:7px 10px 10px;gap:6px}nav a{font-size:12px;padding:7px 10px}main{padding-top:10px}}
 </style>
 </head>
 <body>
@@ -45,44 +43,16 @@ main{width:min(900px,100%);margin:0 auto;padding:18px 0 42px}
     <a href="#pagina-9">Produtos</a>
   </nav>
 </header>
-<main id="menu"><div class="loading" id="status">Carregando o menu…</div></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script>
-(function(){
-  const PDF_URL="https://bessie-menu-privado.bessie-bsbsh.workers.dev/MenuBessie.pdf";
-  const main=document.getElementById("menu");
-  const status=document.getElementById("status");
-  if(!window.pdfjsLib){status.className="error";status.textContent="Não foi possível carregar o visualizador do menu. Atualize a página ou tente novamente.";return;}
-  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-  pdfjsLib.getDocument({url:PDF_URL}).promise.then(async pdf=>{
-    status.remove();
-    for(let n=1;n<=pdf.numPages;n++){
-      const section=document.createElement("section");
-      section.className="page";
-      section.id="pagina-"+n;
-      const canvas=document.createElement("canvas");
-      canvas.setAttribute("role","img");
-      canvas.setAttribute("aria-label","Página "+n+" do menu original da Bessie");
-      section.appendChild(canvas);
-      main.appendChild(section);
-      const page=await pdf.getPage(n);
-      const base=page.getViewport({scale:1});
-      const width=Math.min(main.clientWidth||900,900);
-      const dpr=Math.min(window.devicePixelRatio||1,2);
-      const scale=(width/base.width)*dpr;
-      const viewport=page.getViewport({scale});
-      canvas.width=Math.floor(viewport.width);
-      canvas.height=Math.floor(viewport.height);
-      canvas.style.width=(viewport.width/dpr)+"px";
-      canvas.style.height=(viewport.height/dpr)+"px";
-      await page.render({canvasContext:canvas.getContext("2d"),viewport}).promise;
-    }
-  }).catch(err=>{
-    status.className="error";
-    status.textContent="Não foi possível carregar o PDF. Verifique se o endereço do menu está acessível e permite carregamento pelo site.";
-    console.error(err);
-  });
-})();
-</script>
+<main id="menu" aria-label="Menu original da Bessie">
+  <section class="page" id="pagina-1"><img src="/assets/menu/pagina-1.jpg" alt="Página 1 do menu original da Bessie" loading="eager"></section>
+  <section class="page" id="pagina-2"><img src="/assets/menu/pagina-2.jpg" alt="Página 2 do menu original da Bessie" loading="eager"></section>
+  <section class="page" id="pagina-3"><img src="/assets/menu/pagina-3.jpg" alt="Página 3 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-4"><img src="/assets/menu/pagina-4.jpg" alt="Página 4 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-5"><img src="/assets/menu/pagina-5.jpg" alt="Página 5 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-6"><img src="/assets/menu/pagina-6.jpg" alt="Página 6 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-7"><img src="/assets/menu/pagina-7.jpg" alt="Página 7 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-8"><img src="/assets/menu/pagina-8.jpg" alt="Página 8 do menu original da Bessie" loading="lazy"></section>
+  <section class="page" id="pagina-9"><img src="/assets/menu/pagina-9.jpg" alt="Página 9 do menu original da Bessie" loading="lazy"></section>
+</main>
 </body>
 </html>
