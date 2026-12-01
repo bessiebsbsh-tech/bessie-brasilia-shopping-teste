@@ -10,7 +10,7 @@
 <style>
 :root{--coral:#ff5c62;--ink:#302628;--cream:#ffe0ca;--line:#e8bda8}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:112px}
+html{scroll-behavior:smooth;scroll-padding-top:94px}
 body{margin:0;background:#fff8f3;color:var(--ink);font-family:Arial,sans-serif}
 header{position:sticky;top:0;z-index:10;background:rgba(255,248,243,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .brand{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100% - 1100px)/2));font-size:14px;font-weight:700}
@@ -20,10 +20,10 @@ nav{display:flex;gap:7px;overflow-x:auto;padding:9px 16px 12px;max-width:1132px;
 nav a{flex:0 0 auto;padding:7px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:700;background:#fff}
 nav a:hover,nav a:focus{background:var(--coral);border-color:var(--coral);color:white}
 main{width:min(900px,100%);margin:0 auto;padding:18px 0 42px}
-.page{position:relative;margin:0 auto 0;scroll-margin-top:112px;line-height:0}
-.jump{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:112px;pointer-events:none}
+.page{position:relative;margin:0 auto;scroll-margin-top:94px;line-height:0}
+.jump{position:absolute;left:0;width:1px;height:1px;scroll-margin-top:94px;pointer-events:none}
 .page img{display:block;width:100%;height:auto;background:var(--cream)}
-@media(max-width:600px){.brand{height:38px;font-size:13px}nav{padding:7px 10px 10px;gap:6px}nav a{font-size:12px;padding:7px 10px}main{padding-top:10px}}
+@media(max-width:600px){html{scroll-padding-top:82px}.brand{height:38px;font-size:13px}nav{padding:7px 10px 10px;gap:6px}nav a{font-size:12px;padding:7px 10px}.page,.jump{scroll-margin-top:82px}main{padding-top:0}}
 </style>
 </head>
 <body>
@@ -61,5 +61,20 @@ main{width:min(900px,100%);margin:0 auto;padding:18px 0 42px}
   <section class="page" id="pagina-10"><span class="jump" id="combos" style="top:5%" aria-hidden="true"></span><img src="/imagens/menu/pagina-10.jpg" alt="Página 10 do menu original da Bessie: combos" loading="lazy"></section>
   <section class="page" id="pagina-11"><span class="jump" id="produtos" style="top:5%" aria-hidden="true"></span><img src="/imagens/menu/pagina-11.jpg" alt="Página 11 do menu original da Bessie: produtos" loading="lazy"></section>
 </main>
+<script>
+(() => {
+  const header = document.querySelector('header');
+  document.querySelectorAll('nav a[href^="#"]').forEach(link => {
+    link.addEventListener('click', event => {
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1)));
+      if (!target) return;
+      event.preventDefault();
+      history.replaceState(null, '', link.hash);
+      const top = window.scrollY + target.getBoundingClientRect().top - header.getBoundingClientRect().height - 2;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+})();
+</script>
 </body>
 </html>
